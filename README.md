@@ -4,9 +4,9 @@
 
 **Instructor:** Xingche Guo
 
-Course slides and Python labs on the statistical foundations of generative modeling, from latent-variable models and posterior inference to variational autoencoders and diffusion models.
+Course slides and Python labs on the statistical foundations of generative modeling, from latent-variable models and posterior inference to variational autoencoders, diffusion models, and flow matching.
 
-> **Course in progress.** Materials currently available in this repository extend through SDEs and continuous-time diffusion models (Lecture 9), including detailed mathematical derivations. Flow matching and modern diffusion models, including Diffusion Transformers (DiT), are **optional topics not yet covered**. The contents below describe the available materials, rather than a complete final syllabus.
+> The final lecture is [Lecture 10 on flow matching](FM/Lecture10.pdf). Conditional generation and Diffusion Transformers (DiT) are outside the scope of the Fall 2026 course.
 
 ## Course overview
 
@@ -22,6 +22,7 @@ The available materials develop:
 - Autoencoders, variational autoencoders (VAEs), and DDPM training and sampling.
 - Score matching, noise conditional score networks, and annealed Langevin sampling.
 - Brownian motion, Itô calculus, the Fokker–Planck equation, and derivations of continuous-time diffusion models, reverse-time SDEs, and probability-flow ODEs.
+- Flow matching to learn a velocity field that transports Gaussian noise to the data distribution.
 
 Familiarity with probability, statistical inference, linear algebra, multivariable calculus, and basic Python will be helpful. The deep learning overview provides a bridge into the PyTorch labs.
 
@@ -31,7 +32,7 @@ Familiarity with probability, statistical inference, linear algebra, multivariab
 
 | Topic | Slides | Main content |
 | --- | --- | --- |
-| Introduction | [Lecture&nbsp;1](introduction/Lecture1.pdf) | Generative modeling, learning and sampling, conditional generation, and latent variables |
+| Introduction | [Lecture&nbsp;1](introduction/Lecture1.pdf) | Generative models, latent variables, model fitting, and sampling |
 | Expectation-maximization | [Lecture&nbsp;2](EM/Lecture2.pdf) | EM derivation, likelihood ascent, Gaussian mixtures, and extensions |
 | Hidden Markov models | [Lecture&nbsp;3](HMM/Lecture3.pdf) | Forward-backward inference, EM/Baum-Welch estimation, and Viterbi decoding |
 | Variational inference | [Lecture&nbsp;4](Variational%20Inference/Lecture4.pdf) | Posterior approximation, the ELBO, variational EM, amortized and stochastic inference, and variational Bayes |
@@ -54,6 +55,7 @@ Familiarity with probability, statistical inference, linear algebra, multivariab
 | Denoising diffusion probabilistic models | [Lecture&nbsp;7](DDPM/Lecture7.pdf) | Forward noising, learned reverse transitions, noise prediction, training, and generation |
 | Score-based generative modeling | [Lecture&nbsp;8](Score%20Based/Lecture8.pdf) | Score matching and denoising score matching, noise conditional score networks, annealed Langevin sampling, and SDE/ODE connections |
 | SDEs and continuous-time diffusion models | [Lecture&nbsp;9](SDE/Lecture9.pdf) | Brownian motion, Itô calculus, Fokker–Planck derivation, Langevin dynamics, VP/VE SDEs, reverse-time SDEs, and probability-flow ODEs |
+| Flow matching | [Lecture&nbsp;10](FM/Lecture10.pdf) | Probability paths, conditional and marginal velocity fields, the conditional flow matching loss, and Euler sampling |
 
 The DL lectures are supporting material for the neural-network labs; study them before the VAE and DDPM implementations if PyTorch is new to you. The [media directory](media/) contains animations linked from the slides.
 
@@ -74,17 +76,7 @@ Each lab has an editable Jupyter notebook and a corresponding HTML export. GitHu
 | DDPMs | Generate MNIST digits with a residual U-Net | [Notebook](DDPM/mnist_ddpm_unet.ipynb) | [Preview](DDPM/mnist_ddpm_unet.html) |
 | DDPMs | Generate CelebA faces with a residual U-Net | [Notebook](DDPM/celeba_ddpm_unet.ipynb) | [Preview](DDPM/celeba_ddpm_unet.html) |
 | Score-based models | Generate MNIST digits with NCSN, a residual U-Net, and annealed Langevin dynamics | [Notebook](Score%20Based/mnist_ncsn_unet.ipynb) | [Preview](Score%20Based/mnist_ncsn_unet.html) |
-
-
-
-## Topics still to come
-
-| Topic | Course status |
-| --- | --- |
-| Flow matching | Optional; not yet covered, and materials are not yet included |
-| Modern diffusion models, including Diffusion Transformers (DiT) | Optional; not yet covered, and materials are not yet included |
-
-The scope of the optional topics may change as the course progresses.
+| Flow matching | Learn a velocity field for a 2-D checkerboard and generate samples with Euler steps | [Notebook](FM/checkerboard_flow_matching.ipynb) | [Preview](FM/checkerboard_flow_matching.html) |
 
 ## Run the labs
 
